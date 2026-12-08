@@ -7,8 +7,12 @@
 #   avconvert --preset Preset3840x2160 --source 20261130_倒钢珠_1_HDR_9c8e8258.mp4 --output pour1_sdr4k.mov
 #
 # Speed. Every clip is sped up at a constant rate per segment (the rate is printed on the page) and nothing is cut
-# out of the motion. Frames are averaged over about half an output frame interval (tmix), so the fast playback
-# stays smooth instead of stuttering.
+# out of the motion it shows. Frames are averaged over about half an output frame interval (tmix), so the fast
+# playback stays smooth instead of stuttering.
+#
+# End. A clip stops once the task is done: the pouring clip when the emptied cup has swung back, a Blind Cup clip
+# when the hand has let go of the cup on the plate and lifted a little. The way back to the rest pose is left out,
+# and the last frame is held for a moment before the clip starts again.
 #
 # Colour. The four takes differ (the pouring take is HDR tone-mapped: warm chest, bluish backdrop). Each take gets
 # the linear map per channel that the paper's Fig. 4 uses: black backdrop to neutral 22, the robot's white chest to
@@ -41,25 +45,27 @@ tail_chain() {  # scale grade
 }
 want() { (( ${#ONLY} == 0 )) || (( ${ONLY[(Ie)$1]} )) }
 
-# Steel Ball Pouring: 14.0-53.0 s at 6x, 53.0-63.0 s (the pour) at 2x, 63.0-99.5 s at 6x. 17.6 s in all.
+# Steel Ball Pouring: 14.0-53.0 s at 6x, 53.0-63.0 s (the pour) at 2x, 63.0-82.6 s at 6x, where the emptied cup
+# has swung back from the cup that was filled. The last frame is then held for 1 s. 15.8 s in all.
 pour() {   # name crop scale crf
   want ${1} || return 0
-  ffmpeg -hide_banner -loglevel error -y -ss 14 -t 85.5 -i "$POUR" -filter_complex "
+  ffmpeg -hide_banner -loglevel error -y -ss 14 -t 68.6 -i "$POUR" -filter_complex "
     [0:v]crop=${2},split=3[a][b][c];
     [a]trim=0:39,setpts=PTS-STARTPTS,tmix=frames=3,setpts=PTS/6[a1];
     [b]trim=39:49,setpts=PTS-STARTPTS,setpts=PTS/2[b1];
-    [c]trim=49:85.5,setpts=PTS-STARTPTS,tmix=frames=3,setpts=PTS/6[c1];
-    [a1][b1][c1]concat=n=3:v=1:a=0,fps=30,$(tail_chain ${3} "$G_POUR")[v]" \
+    [c]trim=49:68.6,setpts=PTS-STARTPTS,tmix=frames=3,setpts=PTS/6[c1];
+    [a1][b1][c1]concat=n=3:v=1:a=0,fps=30,tpad=stop_mode=clone:stop_duration=1,$(tail_chain ${3} "$G_POUR")[v]" \
     -map "[v]" $X264 -crf ${4} "$OUT/video/${1}.mp4"
   echo "${1} done"
 }
-# Blind Cup: 27 s starting 3.4 s before the grasp, at 3x (9 s), so the three loads play in step.
-# The last frame is held where a take ends earlier.
-cup() {    # name file grasp_time crop scale crf grade
+# Blind Cup: from 3.4 s before the grasp, at 3x, until the hand has let go of the cup on the plate and lifted a
+# little. That moment comes after a different time in each take (the fourth argument, in seconds of the take).
+# The last frame is then held until 8 s, so the three loads have one length, start together and restart together.
+cup() {    # name file grasp_time length crop scale crf grade
   want ${1} || return 0
-  ffmpeg -hide_banner -loglevel error -y -ss $(( ${3} - 3.4 )) -t 27 -i "$SRC/${2}" -vf "
-    crop=${4},tmix=frames=2,setpts=PTS/3,fps=30,tpad=stop_mode=clone:stop_duration=2,trim=0:9,$(tail_chain ${5} "${7}")" \
-    $X264 -crf ${6} "$OUT/video/${1}.mp4"
+  ffmpeg -hide_banner -loglevel error -y -ss $(( ${3} - 3.4 )) -t ${4} -i "$SRC/${2}" -vf "
+    crop=${5},tmix=frames=2,setpts=PTS/3,fps=30,tpad=stop_mode=clone:stop_duration=3,trim=0:8,$(tail_chain ${6} "${8}")" \
+    $X264 -crf ${7} "$OUT/video/${1}.mp4"
   echo "${1} done"
 }
 poster() { # name time
@@ -76,14 +82,14 @@ E=20261201_杯子放盘_1_空杯_af41f77e.mp4; O=20261201_杯子放盘_2_一个�
 # files are for phones.
 pour hero_pour    3740:2104:0:0  1920:1080 24
 pour hero_pour_s  3740:2104:0:0  960:540   25
-cup  hero_cup     $T 21.99 3490:1963:0:70 1920:1080 22 "$G_TWO"
-cup  hero_cup_s   $T 21.99 3490:1963:0:70 960:540   25 "$G_TWO"
+cup  hero_cup     $T 21.99 20.55 3490:1963:0:70 1920:1080 22 "$G_TWO"
+cup  hero_cup_s   $T 21.99 20.55 3490:1963:0:70 960:540   25 "$G_TWO"
 
 # Real-robot section: close on the hands.
 pour pour_hands 2000:1332:920:720 1500:1000 23
-cup cup_empty_hands $E 29.23 2220:1480:660:680 1200:800 24 "$G_EMPTY"
-cup cup_one_hands   $O 18.95 2220:1480:540:680 1200:800 24 "$G_ONE"
-cup cup_two_hands   $T 21.99 2220:1480:540:680 1200:800 24 "$G_TWO"
+cup cup_empty_hands $E 29.23 20.55 2220:1480:660:680 1200:800 24 "$G_EMPTY"
+cup cup_one_hands   $O 18.95 22.05 2220:1480:540:680 1200:800 24 "$G_ONE"
+cup cup_two_hands   $T 21.99 20.55 2220:1480:540:680 1200:800 24 "$G_TWO"
 for n in hero_pour hero_cup; do poster $n 0.0; done
 poster pour_hands 9.0
 for n in cup_empty_hands cup_one_hands cup_two_hands; do poster $n 3.6; done

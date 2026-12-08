@@ -53,6 +53,11 @@
   --m-cond:         #8893A3;   --m-cond-line: #74808F;   /* Force-conditioned FM */
   --m-fix:          #A6D8D3;   --m-fix-line:  #7CC0BA;   /* TACT, fixed s = 0 */
   --m-ours:         #17807A;   --m-ours-line: #0F6661;   /* TACT */
+  /* the two references of the studies, never drawn in one chart with the baselines: Force-cond. FM + steering takes
+     the grey of Force-conditioned FM, whose network it uses, and TACT with the coordinate held at +2 is a dashed
+     dark line (22 or more from the teal in OKLab x100, also under the three colour deficiencies) */
+  --m-steer:        #8893A3;   --m-steer-line: #74808F;  /* Force-cond. FM + steering */
+  --m-firm:         #2E3440;                             /* TACT, fixed s = +2 */
 
   /* --- type --- */
   --display: 'Marcellus', 'et-book', Palatino, 'Palatino Linotype', Georgia, serif;
