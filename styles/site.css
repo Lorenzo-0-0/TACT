@@ -324,7 +324,7 @@ html.lenis, html.lenis body { height: auto; }
 .legend__item { display: inline-flex; align-items: center; gap: 0.5rem; cursor: default; transition: opacity var(--d-fast) var(--ease); }
 .legend__item i { width: 0.875rem; height: 0.875rem; border-radius: 0.25rem; background: var(--c); box-shadow: inset 0 0 0 1px var(--cl); flex: none; }
 .legend__item--ours { color: var(--ink); font-weight: 700; }
-.legend__item em, .tip em em, .tbl th em { font-family: "KaTeX_Math", "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: 1.02em; }
+.legend__item em, .tip em em, .tbl th em { font-family: "KaTeX_Math", "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: 1.02em; line-height: 0; }
 .tip .tip__n { font-style: normal; }
 .legend.is-dim .legend__item:not(.is-hot) { opacity: 0.35; }
 .chart__plot { position: relative; width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
@@ -402,7 +402,7 @@ html.lenis, html.lenis body { height: auto; }
 .chart--side { max-width: 46rem; }
 .chart--side .chart__head { margin-bottom: var(--s-4); }
 .chart--side .chart__plot svg { min-width: 30rem; }
-.chart__sub em, .step__body em { font-family: "KaTeX_Math", "Times New Roman", serif; font-style: italic; font-size: 1.02em; }
+.chart__sub em, .step__body em { font-family: "KaTeX_Math", "Times New Roman", serif; font-style: italic; font-size: 1.02em; line-height: 0; }
 
 /* ============================================================ Load Cycle: the sweep
    The whole record is drawn faintly, and the part the playhead has passed is drawn in full. The legend carries the
