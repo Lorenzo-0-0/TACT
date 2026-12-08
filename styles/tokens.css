@@ -1,0 +1,120 @@
+/* TACT project page — design tokens
+   Pure white ground and cool graphite ink, after the lab's AURA page. One accent, the teal of the paper's
+   figures. The signature gradient is the paper's force scale, light grip (pale green) to firm grip (blue).
+   Geist for display, Inter for body, Instrument Serif italic for the quiet half of a headline,
+   JetBrains Mono for small technical labels. */
+
+:root {
+  /* --- surfaces and ink --- */
+  --bg:             #FFFFFF;
+  --bg-elev:        #FFFFFF;
+  --bg-elev-2:      #F6F7F9;   /* alternate bands, rails */
+  --bg-elev-3:      #EEF1F4;
+  --border:         #E7EAEE;   /* hairlines */
+  --border-strong:  #D5DAE0;
+  --hair:           rgba(11, 13, 16, 0.08);
+  --hair-strong:    rgba(11, 13, 16, 0.14);
+  --text-display:   #0B0D10;
+  --text:           #1B2026;
+  --text-soft:      #3B424B;
+  --text-muted:     #667080;
+  --text-faint:     #98A1AE;
+
+  /* --- accent: the paper's teal, deepened for text on white (4.8:1) --- */
+  --accent:         #17807A;
+  --accent-hot:     #0F6661;
+  --accent-soft:    rgba(23, 128, 122, 0.08);
+  --accent-line:    rgba(23, 128, 122, 0.42);
+  --mint:           #A8E3CF;   /* the accent on footage */
+
+  /* --- force scale of the paper's figures: light grip to firm grip --- */
+  --f-0:            #D5ECBB;
+  --f-1:            #8ECFB0;
+  --f-2:            #57B1AB;
+  --f-3:            #397DB7;
+  --axis:           linear-gradient(90deg, #CBE6AE 0%, #8ECFB0 34%, #57B1AB 66%, #397DB7 100%);
+
+  /* --- one colour per method: baselines in three greys, the method in teal, its ablation in the light teal.
+         Neighbouring series differ by 14 or more in OKLab (x100), also under red-green and blue-yellow colour
+         blindness (Machado 2009). The light fills carry a 1px line of their own hue. --- */
+  --m-std:          #E9ECF0;   --m-std-line:  #C5CBD4;   /* Standard FM */
+  --m-tac:          #B7BFCA;   --m-tac-line:  #9EA8B6;   /* Tactile-input FM */
+  --m-cond:         #8893A3;   --m-cond-line: #74808F;   /* Force-conditioned FM */
+  --m-fix:          #A6D8D3;   --m-fix-line:  #7CC0BA;   /* TACT, fixed s = 0 */
+  --m-ours:         #17807A;   --m-ours-line: #0F6661;   /* TACT */
+
+  --ink-btn:        #0B0D10;
+  --ink-btn-hover:  #000000;
+
+  /* numerals: graphite that lightens toward the baseline, as brushed metal does */
+  --ink-grad:       linear-gradient(180deg, #0B0D10 22%, #4A535F 100%);
+  --ink-grad-quiet: linear-gradient(180deg, #5B6472 20%, #9AA3B0 100%);
+
+  /* --- type --- */
+  --display: 'Geist', 'Geist Fallback', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', system-ui, sans-serif;
+  --serif:   'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --text-2xs:  13px;
+  --text-xs:   13.5px;
+  --text-sm:   16px;
+  --text-base: 18px;
+  --text-lg:   19.5px;
+  --text-xl:   21px;
+  --section-h: clamp(38px, 5.1vw, 68px);
+
+  --leading-normal: 1.65;
+  --tracking-tight:   -0.025em;
+  --tracking-display: -0.04em;
+  --tracking-wider:   0.14em;
+
+  /* --- spacing (4px base) --- */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  24px;
+  --s-6:  32px;
+  --s-7:  48px;
+  --s-8:  64px;
+  --s-9:  96px;
+  --section-gap: clamp(84px, 10vw, 148px);
+  --container-w: 1200px;
+  --container-pad: clamp(20px, 4vw, 56px);
+  --nav-height: 64px;
+  --gut: clamp(10px, 1vw, 14px);   /* white margin around the hero stage */
+
+  /* --- radii --- */
+  --r-sm:   10px;
+  --r-md:   16px;
+  --r-lg:   22px;
+  --r-xl:   28px;
+  --r-full: 999px;
+
+  /* --- motion --- */
+  --ease:       cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out:   cubic-bezier(0.22, 1, 0.36, 1);
+  --d-fast:     140ms;
+  --d-base:     220ms;
+  --d-slow:     360ms;
+
+  /* --- depth: a hairline, a lit top edge, and a long soft shadow --- */
+  --shadow-plate: 0 0 0 1px var(--hair), 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 1px 2px rgba(11, 13, 16, 0.04), 0 22px 48px -30px rgba(15, 23, 35, 0.24);
+  --shadow-elev:  0 0 0 1px var(--hair-strong), 0 4px 10px -3px rgba(11, 13, 16, 0.07), 0 36px 70px -30px rgba(15, 23, 35, 0.30);
+  --shadow-media: 0 0 0 1px rgba(11, 13, 16, 0.10), 0 2px 5px rgba(11, 13, 16, 0.08), 0 36px 72px -34px rgba(15, 23, 35, 0.52);
+  --shadow-btn:   0 10px 22px -12px rgba(0, 0, 0, 0.55);
+
+  /* --- fine grain, the tooth of paper --- */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 0.11 -0.028'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* Metrics-matched stand-in so display text does not reflow when Geist swaps in. */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Helvetica Neue'), local('Arial');
+  size-adjust: 98%;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}

@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+_proto/
+assets/video/pour_full.mp4
+assets/poster/pour_full.jpg

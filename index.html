@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" data-asset-v="2" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands</title>
+  <meta name="description" content="TACT adaptively controls the grip force of a flow-matching policy by tuning its initial noise. One fixed direction of the noise is tied to the grip force during training and steered by fingertip touch in closed loop during execution." />
+  <link rel="canonical" href="https://jingliangli.com/TACT/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jingliangli.com/TACT/" />
+  <meta property="og:site_name" content="TACT" />
+  <meta property="og:title" content="TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands" />
+  <meta property="og:description" content="One direction of a flow-matching policy's initial noise is tied to the grip force and steered by fingertip touch in closed loop, so a dexterous hand holds as firmly as the load requires." />
+  <meta property="og:image" content="https://jingliangli.com/TACT/assets/img/og-card.jpg" />
+  <meta property="og:image:alt" content="A humanoid robot pours steel balls into a cup held between its fingertips." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands" />
+  <meta name="twitter:description" content="One direction of a flow-matching policy's initial noise is tied to the grip force and steered by fingertip touch in closed loop." />
+  <meta name="twitter:image" content="https://jingliangli.com/TACT/assets/img/og-card.jpg" />
+  <meta name="citation_title" content="TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands" />
+  <meta name="citation_author" content="Li, Jingliang" />
+  <meta name="citation_author" content="Jia, Jindou" />
+  <meta name="citation_author" content="Gao, Yuman" />
+  <meta name="citation_author" content="Dong, Jiahua" />
+  <meta name="citation_author" content="Hu, Yuxuan" />
+  <meta name="citation_author" content="An, Tuo" />
+  <meta name="citation_author" content="Liu, Jinpeng" />
+  <meta name="citation_author" content="Zhu, Daoyuan" />
+  <meta name="citation_author" content="Lyu, Bofan" />
+  <meta name="citation_author" content="Li, Jiayi" />
+  <meta name="citation_author" content="Yang, Jianfei" />
+  <meta name="citation_publication_date" content="2026" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
+  <link rel="stylesheet" href="styles/tokens.css?v=2" />
+  <link rel="stylesheet" href="styles/site.css?v=2" />
+  <link rel="preload" as="image" href="assets/poster/hero_pour.jpg?v=2" fetchpriority="high" />
+  <script>(function(d){d.classList.remove('no-js');if(/[?&]static\b/.test(location.search))d.classList.add('is-static');})(document.documentElement)</script>
+</head>
+<body>
+
+<div class="scroll-bar" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Primary">
+  <div class="nav__inner">
+    <a href="#top" class="nav__brand" aria-label="TACT, back to top">
+      <svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="mk" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#CBE6AE"/><stop offset=".34" stop-color="#8ECFB0"/><stop offset=".66" stop-color="#57B1AB"/><stop offset="1" stop-color="#397DB7"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#0B0D10"/><rect x="6" y="14.5" width="20" height="3" rx="1.5" fill="url(#mk)"/><circle cx="20" cy="16" r="4.6" fill="#fff"/><circle cx="20" cy="16" r="2" fill="#0B0D10"/></svg>
+      TACT
+    </a>
+    <ul class="nav__links">
+      <li><a class="nav__link" href="#overview" data-spy-for="overview">Overview</a></li>
+      <li><a class="nav__link" href="#method" data-spy-for="method">Method</a></li>
+      <li><a class="nav__link" href="#real" data-spy-for="real">Real robot</a></li>
+      <li><a class="nav__link" href="#sim" data-spy-for="sim">Simulation</a></li>
+      <li><a class="nav__link" href="#cite" data-spy-for="cite">Cite</a></li>
+    </ul>
+    <a class="nav__cta is-soon" href="#cite" data-link="paper" title="The arXiv link will be added once the paper is public">Paper <small>soon</small><span class="nav__arr" aria-hidden="true">↗</span></a>
+  </div>
+</nav>
+
+<!-- ============================== HERO ============================== -->
+<header id="top" class="hero" data-spy-section>
+  <div class="stage" data-stage>
+    <div class="stage__clip is-on" data-clip data-speed="2–6×" data-speed-title="Played at 6×, the pour itself at 2×" style="--cx: 0.514">
+      <span class="stage__ext" style="background-image: url(assets/poster/hero_pour_ext.jpg?v=2)" aria-hidden="true"></span>
+      <video muted playsinline preload="auto" poster="assets/poster/hero_pour.jpg?v=2" data-src="assets/video/hero_pour.mp4?v=2" data-src-s="assets/video/hero_pour_s.mp4?v=2"
+             aria-label="Real robot. Steel balls are poured into a cup that the right hand holds between its fingertips."></video>
+    </div>
+    <div class="stage__clip" data-clip data-speed="3×" data-speed-title="Played at 3×" style="--cx: 0.486">
+      <span class="stage__ext" style="background-image: url(assets/poster/hero_cup_ext.jpg?v=2)" aria-hidden="true"></span>
+      <video muted playsinline preload="none" poster="assets/poster/hero_cup.jpg?v=2" data-src="assets/video/hero_cup.mp4?v=2" data-src-s="assets/video/hero_cup_s.mp4?v=2"
+             aria-label="Real robot. The hand moves a cup with a heavy load onto a plate."></video>
+    </div>
+    <span class="stage__scrim" aria-hidden="true"></span>
+
+    <p class="stage__brand">
+      <img class="stage__logo stage__logo--sharpa" src="assets/img/sharpa-white.svg?v=2" alt="Sharpa" width="122" height="24" />
+      <i aria-hidden="true"></i>
+      <img class="stage__logo stage__logo--mars" src="assets/img/marslab-white.png?v=2" alt="MARS Lab, Nanyang Technological University" width="416" height="176" />
+    </p>
+    <div class="stage__status">
+      <span class="chip" data-stage-chip title="Played at 6×, the pour itself at 2×"><i aria-hidden="true"></i>Real robot<b data-stage-speed>2–6×</b></span>
+      <button class="stage__pp" type="button" data-stage-pp aria-label="Pause the video"></button>
+    </div>
+    <div class="stage__rail" role="group" aria-label="Real-robot clips">
+      <button class="railbtn is-on" type="button" data-stage-go="0" aria-pressed="true"><b>Steel Ball Pouring</b><span>The load keeps rising</span><em aria-hidden="true"><i></i></em></button>
+      <button class="railbtn" type="button" data-stage-go="1" aria-pressed="false"><b>Blind Cup</b><span>Heavy load, 300&nbsp;g</span><em aria-hidden="true"><i></i></em></button>
+    </div>
+  </div>
+
+  <div class="hero__text">
+    <div class="hero__copy">
+      <p class="hero__kicker"><i aria-hidden="true"></i>Preprint · 2026</p>
+      <h1 class="hero__h1">
+        <span class="hero__word"><span>TACT</span></span>
+        <span class="hero__title"><b>T</b>actile <b>A</b>daptive <b>C</b>ontrol by <b>T</b>uning Generative Noise for Dexterous Hands</span>
+      </h1>
+      <p class="hero__tag">Touch decides how firmly.</p>
+      <div class="hero__cta">
+        <a class="btn btn--light" href="#real">
+          <svg class="btn__icon btn__icon--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+          Real-robot videos
+        </a>
+        <a class="btn btn--glass is-soon" href="#cite" data-link="paper" aria-disabled="true" title="The arXiv link will be added once the paper is public">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v5h5M6 3h8l5 5v13H6V3z"/></svg>
+          Paper <small>soon</small>
+        </a>
+        <a class="btn btn--glass" href="#cite">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 014 4v12H4z M8 8h6M8 12h8M8 16h5"/></svg>
+          BibTeX
+        </a>
+      </div>
+    </div>
+    <div class="hero__credits">
+      <p class="hero__brand">
+        <img src="assets/img/sharpa.svg?v=1" alt="Sharpa" width="103" height="21" /><i aria-hidden="true"></i><img src="assets/img/marslab.png?v=1" alt="MARS Lab, Nanyang Technological University" width="81" height="34" />
+      </p>
+      <p class="hero__authors">
+        <span class="au"><a href="https://jingliangli.com/" target="_blank" rel="noopener">Jingliang Li</a><sup>1,2,*</sup>,</span>
+        <span class="au"><a href="https://jiajindou.com/" target="_blank" rel="noopener">Jindou Jia</a><sup>2,*</sup>,</span>
+        <span class="au"><a href="https://si-lhouette.github.io/" target="_blank" rel="noopener">Yuman Gao</a><sup>1,*</sup>,</span>
+        <span class="au"><a href="https://scholar.google.com/citations?user=xrXqa8AAAAAJ" target="_blank" rel="noopener">Jiahua Dong</a><sup>2</sup>,</span>
+        <span class="au">Yuxuan Hu<sup>2</sup>,</span>
+        <span class="au"><a href="https://morpheus-an.github.io/" target="_blank" rel="noopener">Tuo An</a><sup>2</sup>,</span>
+        <span class="au"><a href="https://moonsliu.github.io/" target="_blank" rel="noopener">Jinpeng Liu</a><sup>1,3</sup>,</span>
+        <span class="au">Daoyuan Zhu<sup>1,2</sup>,</span>
+        <span class="au"><a href="https://blyu413.github.io/" target="_blank" rel="noopener">Bofan Lyu</a><sup>2</sup>,</span>
+        <span class="au">Jiayi Li<sup>2</sup>,</span>
+        <span class="au"><a href="https://marsyang.site/" target="_blank" rel="noopener">Jianfei Yang</a><sup>2,†</sup></span>
+      </p>
+      <div class="hero__inst">
+        <p class="hero__affil">
+          <span><sup>1</sup>Sharpa Robotics</span><span><sup>2</sup>Nanyang Technological University</span><span><sup>3</sup>National University of Singapore</span>
+        </p>
+        <p class="hero__marks">
+          <span><sup>*</sup>Equal contribution</span>
+          <span><sup>†</sup>Corresponding author</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== OVERVIEW ============================== -->
+<section id="overview" class="section overview" data-spy-section>
+  <div class="container">
+    <header class="statement" data-reveal>
+      <p class="eyebrow"><i aria-hidden="true"></i>Overview</p>
+      <h2 class="statement__text">Demonstrations teach a dexterous hand <em>how to grasp.</em> TACT lets fingertip touch decide <em>how firmly.</em></h2>
+      <p class="statement__sub">It tunes the initial noise of the flow-matching policy in closed loop, and the network stays as it is.</p>
+    </header>
+
+    <div class="trip">
+      <article class="trip__col" data-reveal>
+        <h3 class="trip__h">The gap</h3>
+        <p>Flow-matching policies are increasingly used to imitate dexterous skills from diverse demonstrations. However, when the load, friction, or fragility of an object changes beyond the demonstrations, even policies with tactile input often fail to adapt their grip force, since imitation alone cannot handle such changes.</p>
+      </article>
+      <article class="trip__col" data-reveal style="--reveal-delay: 90ms">
+        <h3 class="trip__h">In training</h3>
+        <p>TACT pairs each demonstration with an initial noise whose component along a fixed <b>force axis</b> increases with its grip force. For an optimally trained policy, each value of this component commands a fixed quantile of the demonstrated grip forces, so moving the noise along this axis changes how firmly the hand grasps.</p>
+      </article>
+      <article class="trip__col" data-reveal style="--reveal-delay: 180ms">
+        <h3 class="trip__h">In execution</h3>
+        <p>TACT moves the noise along the force axis toward the grip force that the load requires, in a closed loop with fingertip tactile feedback. With real-time chunk interpolation, each correction takes effect within the current action chunk, so sudden load changes need not wait for the next policy inference.</p>
+      </article>
+    </div>
+
+    <ul class="stats stats--4 keystats">
+      <li class="stat" data-reveal>
+        <span class="stat__value"><span data-count-to="85.7" data-count-decimals="1">85.7</span><span class="stat__sym">%</span></span>
+        <span class="stat__unit">Success in simulation</span>
+        <span class="stat__label">Stable grasp on four tasks with unknown load, friction, and fragility</span>
+        <span class="stat__note">Against 57.3% to 73.0% for the same network trained with standard flow matching, tactile input, or a force condition.</span>
+      </li>
+      <li class="stat" data-reveal style="--reveal-delay: 80ms">
+        <span class="stat__value"><span data-count-to="81.3" data-count-decimals="1">81.3</span><span class="stat__sym">%</span></span>
+        <span class="stat__unit">Success on the real hand</span>
+        <span class="stat__label">65 of 80&nbsp;trials across two tasks with unknown loads</span>
+        <span class="stat__note">Against 51.3% with a force condition and 37.5% with standard flow matching.</span>
+      </li>
+      <li class="stat" data-reveal style="--reveal-delay: 160ms">
+        <span class="stat__value"><span data-count-to="0.8" data-count-decimals="1">0.8</span><span class="stat__sym stat__sym--unit">N</span></span>
+        <span class="stat__unit">From the predicted grip force</span>
+        <span class="stat__label">The force coordinate sets the grip force as the quantile law predicts</span>
+        <span class="stat__note">Largest gap at four fixed values of the coordinate. The prediction has no fitted parameter.</span>
+      </li>
+      <li class="stat" data-reveal style="--reveal-delay: 240ms">
+        <span class="stat__value"><span data-count-to="82.9" data-count-decimals="1">82.9</span><span class="stat__sym">%</span></span>
+        <span class="stat__unit">With 200&nbsp;ms added per inference</span>
+        <span class="stat__label">The grip still follows load changes when every policy inference is delayed</span>
+        <span class="stat__note">Against 67.0% without real-time chunk interpolation, on Load Cycle.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== METHOD ============================== -->
+<section id="method" class="section section--band" data-spy-section>
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow"><i aria-hidden="true"></i>01 — Method</p>
+      <h2 class="section-title">One direction of the noise, <em>tied to the grip force</em></h2>
+      <p class="section-lead">Which noise is paired with which demonstration is free in flow matching. TACT uses this freedom for force control, with the network unchanged, and has three parts.</p>
+    </header>
+
+    <figure class="plate" data-reveal>
+      <div class="plate__frame">
+        <a class="plate__zoom" href="assets/fig/method.webp?v=1" data-zoom aria-label="Enlarge the overview figure">
+          <img src="assets/fig/method-1300.webp?v=1" srcset="assets/fig/method-1300.webp?v=1 1300w, assets/fig/method.webp?v=1 2600w" sizes="(min-width: 1256px) 1086px, 88vw" width="2600" height="1359" loading="lazy" decoding="async"
+               alt="Overview of TACT in three panels: force-indexed noise, tactile noise tuning, and real-time chunk interpolation." />
+        </a>
+      </div>
+      <figcaption class="plate__meta">
+        <span class="plate__label">Fig. 1 · Overview of TACT</span><span class="plate__rule"></span>
+        <p class="plate__caption"><b>(a)</b> Force-indexed noise. The demonstrations of each grasp mode are ranked by grip force, and the normal score of the rank becomes the force coordinate of the initial noise. <b>(b)</b> Tactile noise tuning. The fingertip contact forces give the required grip force, and the force coordinate is steered so that the measured grip force tracks it. <b>(c)</b> Real-time chunk interpolation. Each policy inference returns five action chunks, and at every control step the joint target is interpolated between the two chunks next to the latest force coordinate.</p>
+      </figcaption>
+    </figure>
+
+    <div class="steps">
+      <article class="step" data-reveal>
+        <p class="step__num" aria-hidden="true">01</p>
+        <div class="step__text">
+          <p class="step__when">Training</p>
+          <h3 class="step__title">Force-indexed noise</h3>
+          <p class="step__body">A unit vector, drawn once at random, is fixed as the force axis. Each demonstration is ranked by grip force within its context and grasp mode, and the normal score of its rank becomes the <b>force coordinate</b> of its initial noise. Everything else, such as which fingers grasp, is left to the residual noise.</p>
+        </div>
+        <div class="eqn">
+          <div data-katex-display="\mathbf{z}=s\,\mathbf{u}_f+\boldsymbol{\xi}"><span class="eqn__raw">z = s u_f + ξ</span></div>
+          <div data-katex-display="s_i=\Phi^{-1}(q_i),\qquad \boldsymbol{\xi}_i\sim\mathcal{N}\big(\mathbf{0},\,\mathbb{I}_d-\mathbf{u}_f\mathbf{u}_f^{\top}\big)"><span class="eqn__raw">s_i = Φ⁻¹(q_i),   ξ_i ~ N(0, I − u_f u_fᵀ)</span></div>
+          <p class="eqn__note">This pairing is the only training change from standard flow matching.</p>
+        </div>
+      </article>
+      <article class="step" data-reveal>
+        <p class="step__num" aria-hidden="true">02</p>
+        <div class="step__text">
+          <p class="step__when">Execution · every control step</p>
+          <h3 class="step__title">Tactile noise tuning</h3>
+          <p class="step__body">The fingertip contact forces give the grip force that the current load requires, as the maximum of a safety bound, a static load bound, and a disturbance bound. The force coordinate is then steered so that the measured grip force tracks it, with a feedback on the grip deficit and a feed-forward on load changes.</p>
+        </div>
+        <div class="eqn">
+          <div data-katex-display="G_{\mathrm{req}}=\max\!\big(G_{\min},\ (1+\gamma)\,\hat F_v/\hat\mu,\ (1+\gamma_d)\,\hat F/\hat\mu\big)"><span class="eqn__raw">G_req = max(G_min, (1+γ) F̂_v / μ̂, (1+γ_d) F̂ / μ̂)</span></div>
+          <div data-katex-display="\Delta s_j=\frac{1}{\hat k_G}\Big(k_p\,\Delta t\,\big[G_{\mathrm{req}}-G\big]_+ +\Delta G_{v,j}\Big)"><span class="eqn__raw">Δs_j = (k_p Δt [G_req − G]₊ + ΔG_v,j) / k̂_G</span></div>
+          <p class="eqn__note">The reaction comes from touch rather than from the demonstrations.</p>
+        </div>
+      </article>
+      <article class="step" data-reveal>
+        <p class="step__num" aria-hidden="true">03</p>
+        <div class="step__text">
+          <p class="step__when">Execution · between inferences</p>
+          <h3 class="step__title">Real-time chunk interpolation</h3>
+          <p class="step__body">Each policy inference runs in one batch at five values around the current force coordinate and returns five action chunks that share one residual noise and differ in grip force. At every control step, the joint target is interpolated between the two chunks just below and above the latest coordinate.</p>
+        </div>
+        <div class="eqn">
+          <div data-katex-display="\mathbf{y}_j=(1-\lambda)\,\hat{\mathbf{a}}_k(s_\ell)+\lambda\,\hat{\mathbf{a}}_k(s_u)"><span class="eqn__raw">y_j = (1 − λ) â_k(s_ℓ) + λ â_k(s_u)</span></div>
+          <div data-katex-display="\lambda=\frac{s-s_\ell}{s_u-s_\ell}"><span class="eqn__raw">λ = (s − s_ℓ) / (s_u − s_ℓ)</span></div>
+          <p class="eqn__note">A change of tactile feedback reaches the sent target without waiting for the next inference.</p>
+        </div>
+      </article>
+    </div>
+
+    <header class="sub-head" data-reveal>
+      <h3 class="sub-head__title">The quantile law</h3>
+      <p class="sub-head__lead">For an optimally trained policy, the grip force of the chunk generated at a force coordinate <span data-katex="s">s</span> is the <span data-katex="\Phi(s)">Φ(s)</span>-quantile of the grip forces demonstrated with the same context and grasp mode. The coordinate thus reads in quantiles rather than newtons, so one value means the same relative grip force on every object.</p>
+    </header>
+
+    <figure class="plate" data-reveal>
+      <div class="plate__frame">
+        <div class="dial" data-dial>
+          <div class="dial__stage" data-dial-stage aria-live="off">
+            <span class="vshade" aria-hidden="true"></span>
+            <span class="vtag"><span class="vtag__name" data-dial-name>Two-finger grasp</span><span class="vtag__note">Simulation. Pad colour shows the contact force.</span></span>
+          </div>
+          <div class="dial__panel">
+            <div class="dial__top">
+              <span class="dial__cap">Force coordinate, held fixed</span>
+              <div class="seg" role="group" aria-label="Grasp mode">
+                <button class="seg__btn" type="button" data-dial-mode="sw2" aria-pressed="true">Two-finger</button>
+                <button class="seg__btn" type="button" data-dial-mode="sw3" aria-pressed="false">Three-finger</button>
+              </div>
+            </div>
+            <div class="dial__read">
+              <p class="dial__force"><span data-dial-force>11.02</span><small>N</small></p>
+              <div class="dial__kv">
+                <div>coordinate <b data-dial-s>s = 0</b></div>
+                <div>quantile <b data-dial-q>50.0%</b></div>
+              </div>
+              <p class="dial__sub">Grip force of the hold, summed over the pads in contact.</p>
+            </div>
+            <div>
+              <svg class="dial__bell" data-dial-bell viewBox="0 0 400 84" role="img" aria-label="Standard normal density of the force coordinate. The shaded area up to the coordinate is the quantile."></svg>
+              <div class="dial__slider">
+                <input class="dial__range" data-dial-range type="range" min="-2" max="2" step="1" value="0" aria-label="Force coordinate s" />
+                <div class="dial__ticks" data-dial-ticks>
+                  <button type="button" data-v="-2">−2</button><button type="button" data-v="-1">−1</button><button type="button" data-v="0">0</button><button type="button" data-v="1">+1</button><button type="button" data-v="2">+2</button>
+                </div>
+                <div class="dial__ends"><span>Light</span><span>Firm</span></div>
+              </div>
+            </div>
+            <div class="pads" data-dial-pads aria-label="Contact force per fingertip pad"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="plate__meta">
+        <span class="plate__label">Fig. 2 · Force coordinate, interactive</span><span class="plate__rule"></span>
+        <p class="plate__caption">The trained policy holds a box in simulation while the force coordinate is fixed at five values. The grip force rises from 5.25&nbsp;N to 16.61&nbsp;N with two fingers and from 7.26&nbsp;N to 31.50&nbsp;N with three, and the same pads stay in contact at every value. Drag the slider or pick a value.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="plate plate--split" data-reveal>
+      <div class="plate__frame">
+        <a class="plate__zoom" href="assets/fig/quantile.webp?v=1" data-zoom aria-label="Enlarge the validation figure">
+          <img src="assets/fig/quantile.webp?v=1" width="2102" height="972" loading="lazy" decoding="async"
+               alt="Two plots. Left: measured against predicted grip force at four fixed force coordinates for the two-finger and three-finger grasps, close to the diagonal. Right: force coordinate recovered from held-out demonstrations against their force labels." />
+        </a>
+      </div>
+      <figcaption class="plate__meta">
+        <span class="plate__label">Fig. 3 · Validation of the quantile law</span><span class="plate__rule"></span>
+        <p class="plate__caption"><b>(a)</b> Measured against predicted grip force at four fixed values of the force coordinate. The median grip force is within 0.8&nbsp;N of the prediction, which has no fitted parameter. <b>(b)</b> Integrating held-out demonstrations backwards through the trained flow recovers the normal scores of their force labels, with mean Spearman correlations of 0.914 and 0.900 for the two grasp modes.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================== REAL ROBOT ============================== -->
+<section id="real" class="section" data-spy-section>
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow"><i aria-hidden="true"></i>02 — Real robot</p>
+      <h2 class="section-title">Unknown loads <em>on a real hand</em></h2>
+      <p class="section-lead">The real hand has 22 degrees of freedom and a six-axis tactile sensor on each fingertip. Each method runs 20&nbsp;trials per condition. A trial succeeds if the cup stays in the hand until the pouring ends or the cup is on the plate.</p>
+    </header>
+
+    <article class="task" data-reveal>
+      <div class="task__media">
+        <div class="vid" data-video>
+          <video muted loop playsinline preload="none" poster="assets/poster/pour_hands.jpg?v=1" data-src="assets/video/pour_hands.mp4?v=1" aria-label="Real robot. Steel balls are poured into a cup held between two fingertips."></video>
+          <span class="vbadge" title="Played at 6×, the pour itself at 2×">2–6×</span>
+        </div>
+      </div>
+      <div class="task__body">
+        <h3 class="task__name">Steel Ball Pouring</h3>
+        <p class="task__desc">Steel balls are poured into a cup held by the right hand, so the load rises continuously during the hold. The grip has to react rather than replay.</p>
+        <div class="bars" role="img" aria-label="Success rate over 20 trials each. Standard FM 20%, Force-conditioned FM 45%, TACT 80%.">
+          <p class="bars__head"><span>Success rate</span><span>20&nbsp;trials each</span></p>
+          <div class="bars__row" data-m="std"><span class="bars__name">Standard FM</span><span class="bars__track"><span class="bars__fill" style="--v:20"></span></span><span class="bars__val">20%</span></div>
+          <div class="bars__row" data-m="cond"><span class="bars__name">Force-conditioned FM</span><span class="bars__track"><span class="bars__fill" style="--v:45; --bar-delay:80ms"></span></span><span class="bars__val">45%</span></div>
+          <div class="bars__row" data-m="ours"><span class="bars__name">TACT</span><span class="bars__track"><span class="bars__fill" style="--v:80; --bar-delay:160ms"></span></span><span class="bars__val">80%</span></div>
+          <p class="bars__gain"><b>+35&nbsp;pp</b> over the best baseline</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="trio" data-sync data-reveal>
+      <div class="trio__head">
+        <div>
+          <h3 class="task__name">Blind Cup</h3>
+          <p class="task__desc">The hand moves a cup with an unknown load onto a plate. The cup is empty, carries a medium load of 200&nbsp;g, or carries a heavy load of 300&nbsp;g. All methods handle the empty cup, and the lead of TACT grows with the load.</p>
+        </div>
+      </div>
+      <div class="trio__grid">
+        <figure class="trio__item">
+          <div class="vid vid--round"><video muted playsinline preload="none" poster="assets/poster/cup_empty_hands.jpg?v=1" data-src="assets/video/cup_empty_hands.mp4?v=1" aria-label="Real robot. The empty cup is moved onto the plate."></video><span class="vbadge">3×</span></div>
+          <figcaption class="trio__cap">
+            <p class="trio__load"><b>Empty</b><span>no added load</span></p>
+            <div class="bars bars--tight" role="img" aria-label="Success rate over 20 trials each. Standard FM 90%, Force-conditioned FM 90%, TACT 95%.">
+              <div class="bars__row" data-m="std"><span class="bars__name">Standard FM</span><span class="bars__track"><span class="bars__fill" style="--v:90"></span></span><span class="bars__val">90%</span></div>
+              <div class="bars__row" data-m="cond"><span class="bars__name">Force-cond. FM</span><span class="bars__track"><span class="bars__fill" style="--v:90; --bar-delay:80ms"></span></span><span class="bars__val">90%</span></div>
+              <div class="bars__row" data-m="ours"><span class="bars__name">TACT</span><span class="bars__track"><span class="bars__fill" style="--v:95; --bar-delay:160ms"></span></span><span class="bars__val">95%</span></div>
+              <p class="bars__gain"><b>+5&nbsp;pp</b> over the best baseline</p>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="trio__item">
+          <div class="vid vid--round"><video muted playsinline preload="none" poster="assets/poster/cup_one_hands.jpg?v=1" data-src="assets/video/cup_one_hands.mp4?v=1" aria-label="Real robot. The cup with the medium load is moved onto the plate."></video><span class="vbadge">3×</span></div>
+          <figcaption class="trio__cap">
+            <p class="trio__load"><b>Medium load</b><span>200&nbsp;g</span></p>
+            <div class="bars bars--tight" role="img" aria-label="Success rate over 20 trials each. Standard FM 40%, Force-conditioned FM 55%, TACT 85%.">
+              <div class="bars__row" data-m="std"><span class="bars__name">Standard FM</span><span class="bars__track"><span class="bars__fill" style="--v:40"></span></span><span class="bars__val">40%</span></div>
+              <div class="bars__row" data-m="cond"><span class="bars__name">Force-cond. FM</span><span class="bars__track"><span class="bars__fill" style="--v:55; --bar-delay:80ms"></span></span><span class="bars__val">55%</span></div>
+              <div class="bars__row" data-m="ours"><span class="bars__name">TACT</span><span class="bars__track"><span class="bars__fill" style="--v:85; --bar-delay:160ms"></span></span><span class="bars__val">85%</span></div>
+              <p class="bars__gain"><b>+30&nbsp;pp</b> over the best baseline</p>
+            </div>
+          </figcaption>
+        </figure>
+        <figure class="trio__item">
+          <div class="vid vid--round"><video muted playsinline preload="none" poster="assets/poster/cup_two_hands.jpg?v=1" data-src="assets/video/cup_two_hands.mp4?v=1" aria-label="Real robot. The cup with the heavy load is moved onto the plate."></video><span class="vbadge">3×</span></div>
+          <figcaption class="trio__cap">
+            <p class="trio__load"><b>Heavy load</b><span>300&nbsp;g</span></p>
+            <div class="bars bars--tight" role="img" aria-label="Success rate over 20 trials each. Standard FM 0%, Force-conditioned FM 15%, TACT 65%.">
+              <div class="bars__row" data-m="std"><span class="bars__name">Standard FM</span><span class="bars__track"><span class="bars__fill" style="--v:0"></span></span><span class="bars__val">0%</span></div>
+              <div class="bars__row" data-m="cond"><span class="bars__name">Force-cond. FM</span><span class="bars__track"><span class="bars__fill" style="--v:15; --bar-delay:80ms"></span></span><span class="bars__val">15%</span></div>
+              <div class="bars__row" data-m="ours"><span class="bars__name">TACT</span><span class="bars__track"><span class="bars__fill" style="--v:65; --bar-delay:160ms"></span></span><span class="bars__val">65%</span></div>
+              <p class="bars__gain"><b>+50&nbsp;pp</b> over the best baseline</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="sync__bar">
+        <button class="sync__pp" type="button" data-sync-pp aria-label="Play or pause the three clips"></button>
+        <div class="sync__scrub" data-sync-scrub tabindex="0" role="slider" aria-label="Position in the three clips" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><span class="sync__fill" data-sync-fill></span><span class="sync__thumb" data-sync-thumb></span></div>
+        <span class="sync__phase">The three loads play in step</span>
+        <span class="sync__time" data-sync-time>0:00 / 0:09</span>
+      </div>
+    </div>
+
+    <div class="pooled">
+      <ul class="stats stats--3">
+        <li class="stat" data-reveal>
+          <span class="stat__value">65<span class="stat__of">/ 80</span></span>
+          <span class="stat__unit">TACT · 81.3%</span>
+          <span class="stat__label">Trials succeeded, pooled over the four conditions</span>
+          <span class="stat__note">The most reliable method in every condition.</span>
+        </li>
+        <li class="stat stat--quiet" data-reveal style="--reveal-delay: 80ms">
+          <span class="stat__value">41<span class="stat__of">/ 80</span></span>
+          <span class="stat__unit">Force-conditioned FM · 51.3%</span>
+          <span class="stat__label">The strongest baseline in simulation</span>
+          <span class="stat__note">Two-proportion z-test against TACT, z = 4.01, p &lt; 0.001.</span>
+        </li>
+        <li class="stat stat--quiet" data-reveal style="--reveal-delay: 160ms">
+          <span class="stat__value">30<span class="stat__of">/ 80</span></span>
+          <span class="stat__unit">Standard FM · 37.5%</span>
+          <span class="stat__label">Standard flow matching</span>
+          <span class="stat__note">Never succeeds with the heavy load.</span>
+        </li>
+      </ul>
+      <p class="pooled__note" data-reveal>All three policies learn from demonstrations on this robot and see no camera image.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== SIMULATION ============================== -->
+<section id="sim" class="section section--band" data-spy-section>
+  <div class="container">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow"><i aria-hidden="true"></i>03 — Simulation</p>
+      <h2 class="section-title">Four tasks, <em>each hiding a different property</em></h2>
+      <p class="section-lead">A hand with 22 degrees of freedom and five fingertip tactile pads holds a box in Isaac Lab. All methods share the network, the scripted demonstrations, and the executor, and none knows the true load, friction, or break threshold.</p>
+    </header>
+
+    <ul class="simtasks">
+      <li class="simtask" data-reveal>
+        <svg class="simtask__glyph" viewBox="0 0 200 60" aria-hidden="true"><path d="M4 50H196" stroke="#D3D8DF" stroke-width="1"/><path d="M4 44H52V16H100V44H148V16H196" fill="none" stroke="#17807A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="76" y="11" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#667080">6 N</text><text x="172" y="11" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#667080">6 N</text></svg>
+        <h3 class="simtask__name">Load Cycle</h3>
+        <p class="simtask__desc">A 6&nbsp;N load is added, removed, and added again during the hold.</p>
+        <p class="simtask__hide">Hidden: <b>the 6&nbsp;N load</b></p>
+      </li>
+      <li class="simtask" data-reveal style="--reveal-delay: 60ms">
+        <svg class="simtask__glyph" viewBox="0 0 200 60" aria-hidden="true"><path d="M4 50H196" stroke="#D3D8DF" stroke-width="1"/><path d="M4 44H76V16H196" fill="none" stroke="#17807A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="136" y="11" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#667080">6 N</text></svg>
+        <h3 class="simtask__name">Steady Load</h3>
+        <p class="simtask__desc">A 6&nbsp;N load is added once and stays for the rest of the hold.</p>
+        <p class="simtask__hide">Hidden: <b>the 6&nbsp;N load</b></p>
+      </li>
+      <li class="simtask" data-reveal style="--reveal-delay: 120ms">
+        <svg class="simtask__glyph" viewBox="0 0 200 60" aria-hidden="true"><path d="M4 50H196" stroke="#D3D8DF" stroke-width="1"/><g fill="#fff" stroke="#3B424B" stroke-width="1.5"><rect x="26" y="16" width="34" height="34" rx="4"/><rect x="83" y="16" width="34" height="34" rx="4"/><rect x="140" y="16" width="34" height="34" rx="4"/></g><g font-family="JetBrains Mono, monospace" font-size="13" fill="#17807A" text-anchor="middle"><text x="43" y="38">?</text><text x="100" y="38">?</text><text x="157" y="38">?</text></g></svg>
+        <h3 class="simtask__name">Blind Box</h3>
+        <p class="simtask__desc">The box is one of three look-alikes that are heavy, fragile, or slippery.</p>
+        <p class="simtask__hide">Hidden: <b>which of the three</b></p>
+      </li>
+      <li class="simtask" data-reveal style="--reveal-delay: 180ms">
+        <svg class="simtask__glyph" viewBox="0 0 200 60" aria-hidden="true"><path d="M4 50H196" stroke="#D3D8DF" stroke-width="1"/><path d="M4 12H196" stroke="#8893A3" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M4 44H76V24H196" fill="none" stroke="#17807A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="196" y="8" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#667080">break force</text></svg>
+        <h3 class="simtask__name">Fragile Load</h3>
+        <p class="simtask__desc">The box receives the load and breaks above an unknown force.</p>
+        <p class="simtask__hide">Hidden: <b>the break force</b></p>
+      </li>
+    </ul>
+
+    <figure class="chart" data-chart data-reveal>
+      <div class="chart__head">
+        <div>
+          <h3 class="chart__title">Success rates in simulation</h3>
+          <p class="chart__sub">Five random seeds and 4,800 episodes per method. Whiskers show the standard deviation over the seeds.</p>
+        </div>
+        <div class="seg" role="group" aria-label="View">
+          <button class="seg__btn" type="button" data-chart-view="plot" aria-pressed="true">Chart</button>
+          <button class="seg__btn" type="button" data-chart-view="table" aria-pressed="false">Table</button>
+        </div>
+      </div>
+      <div class="legend" data-chart-legend></div>
+      <div class="chart__plot" data-chart-plot></div>
+      <div class="chart__table tbl-wrap" data-chart-table hidden></div>
+      <figcaption class="chart__foot"><span>An episode succeeds if the box stays in the hand unbroken and within 7.7&nbsp;mm and 12.7° of its initial pose. Every policy is tested on unseen object instances.</span></figcaption>
+    </figure>
+
+    <div class="finds">
+      <article class="find" data-reveal>
+        <p class="find__h">H1</p>
+        <p class="find__num">+12.7&nbsp;pp<small>over Force-conditioned FM</small></p>
+        <p class="find__text"><b>Adaptation.</b> Steering the force coordinate from touch holds objects with unknown properties more reliably than every baseline. The lead holds on every task and seed, with a 95% confidence interval of [8.6, 16.9]. Tactile-input FM gains little at 60.5%, likely because the demonstrations never react to touch.</p>
+      </article>
+      <article class="find" data-reveal>
+        <p class="find__h">H2</p>
+        <p class="find__num">1 of&nbsp;5,120<small>holds with a change of the fingers in contact</small></p>
+        <p class="find__text"><b>Controllability.</b> The force coordinate changes how firmly the hand holds but not how it grasps. When a force condition is steered instead, the fingers in contact change in 1,694 of&nbsp;5,120 holds, and its success falls to 38.4%.</p>
+      </article>
+      <article class="find" data-reveal>
+        <p class="find__h">H3</p>
+        <p class="find__num">82.9%<small>with 200&nbsp;ms added to every inference</small></p>
+        <p class="find__text"><b>Real-time response.</b> The grip follows load changes even when each policy inference is delayed. Without real-time chunk interpolation the rate is 67.0% on Load Cycle, a gap of 15.9&nbsp;pp with a 95% confidence interval of [11.6, 20.2].</p>
+      </article>
+    </div>
+
+    <div class="abl" data-reveal>
+      <div>
+        <h3 class="abl__title">Ablation study</h3>
+        <p class="abl__text">Without interpolation (slow path only) or with a fixed center of the candidate chunks (fast path only), the success rate drops by 5.9 and 6.6&nbsp;pp. Steering a force condition with the same tuning and interpolation changes the grasp in a third of the holds.</p>
+      </div>
+      <div>
+        <div class="tbl-wrap">
+          <table class="tbl tbl--abl">
+            <thead>
+              <tr class="tbl__grp"><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Success (%)</th><th scope="col" rowspan="2">Contact-set<br>changes (%)</th></tr>
+              <tr><th scope="col">Four tasks</th><th scope="col">+200&nbsp;ms<sup>†</sup></th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Force-cond. FM + steering</th><td>38.4</td><td>36.6</td><td>33.1</td></tr>
+              <tr><th scope="row">Slow path only</th><td>79.8</td><td>67.0</td><td>0.0</td></tr>
+              <tr><th scope="row">Fast path only</th><td>79.1</td><td>79.6</td><td>0.0</td></tr>
+              <tr class="is-ours"><th scope="row">TACT</th><td>85.7</td><td>82.9</td><td>0.0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="abl__foot"><sup>†</sup>On Load Cycle, with 200&nbsp;ms added to every inference.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CITE ============================== -->
+<section id="cite" class="section section--hairline" data-spy-section>
+  <div class="container container--narrow">
+    <header class="sec-head" data-reveal>
+      <p class="eyebrow"><i aria-hidden="true"></i>Cite</p>
+      <h2 class="section-title">BibTeX</h2>
+    </header>
+    <div class="bib" data-reveal>
+      <button class="bib__copy" type="button" data-copy="#bibtex-source" aria-label="Copy BibTeX to clipboard">Copy</button>
+<pre id="bibtex-source">@article{li2026tact,
+  title   = {TACT: Tactile Adaptive Control by Tuning Generative Noise
+             for Dexterous Hands},
+  author  = {Li, Jingliang and Jia, Jindou and Gao, Yuman and Dong, Jiahua and
+             Hu, Yuxuan and An, Tuo and Liu, Jinpeng and Zhu, Daoyuan and
+             Lyu, Bofan and Li, Jiayi and Yang, Jianfei},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+    <p class="bib__note" data-reveal>The entry will carry the arXiv identifier once the paper is public.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__row">
+      <div class="footer__brand">
+        <a href="https://www.sharpa.com/" target="_blank" rel="noopener" aria-label="Sharpa"><img class="footer__logo footer__logo--sharpa" src="assets/img/sharpa.svg?v=1" alt="Sharpa" width="103" height="21" /></a>
+        <span class="footer__sep" aria-hidden="true"></span>
+        <a href="https://marslab.tech/" target="_blank" rel="noopener" aria-label="MARS Lab, Nanyang Technological University"><img class="footer__logo" src="assets/img/marslab.png?v=1" alt="MARS Lab, Nanyang Technological University" width="81" height="34" /></a>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#real">Real robot</a>
+        <a href="#cite">Cite</a>
+        <a href="#top">Top ↑</a>
+      </nav>
+    </div>
+    <p class="footer__legal">TACT: Tactile Adaptive Control by Tuning Generative Noise for Dexterous Hands. The videos show the real-robot experiments of the paper, and the speed badges mark time-compressed clips. © 2026 The authors.</p>
+  </div>
+  <p class="footer__word" aria-hidden="true">TACT</p>
+</footer>
+
+<div class="tip" data-tip role="status" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" defer></script>
+<script src="scripts/main.js?v=2" defer></script>
+</body>
+</html>
