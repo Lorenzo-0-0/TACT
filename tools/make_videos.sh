@@ -69,11 +69,11 @@ poster() { # name time
 
 E=20261201_杯子放盘_1_空杯_af41f77e.mp4; O=20261201_杯子放盘_2_一个砝码_b1459f9d.mp4; T=20261201_杯子放盘_3_两个砝码_9c81d442.mp4
 
-# Hero stage: the whole 16:9 frame of the camera, so the page can set the robot to one side of the title.
-# The crops only drop what stands at the frame edge (a clamp at the top right of both takes, a lamp stand at the
-# right of the cup take). The robot comes out the same size in both; its centre is at 51.4 % of the width in the
-# pouring clip and at 48.6 % in the cup clip, which is what --cx on each clip of the page says. The _s files are
-# for phones.
+# Whole-robot takes: the whole 16:9 frame of the camera. hero_pour is the large tile of the first screen,
+# hero_cup the Blind Cup clip of the real-robot section. The crops only drop what stands at the frame edge (a
+# clamp at the top right of both takes, a lamp stand at the right of the cup take). The robot comes out the same
+# size in both; its centre is at 51.4 % of the width in the pouring clip and at 48.6 % in the cup clip. The _s
+# files are for phones.
 pour hero_pour    3740:2104:0:0  1920:1080 24
 pour hero_pour_s  3740:2104:0:0  960:540   25
 cup  hero_cup     $T 21.99 3490:1963:0:70 1920:1080 22 "$G_TWO"
