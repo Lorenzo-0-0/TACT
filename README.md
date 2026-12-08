@@ -33,8 +33,8 @@ and the video playback off.
 
 ## First screen
 
-A white title page: logos, wordmark, title, authors with their marks (`.mk--eq` equal contribution, `.mk--lead`
-project lead, `.mk--corr` corresponding author, one colour each in `styles/tokens.css`), then a mosaic of
+A white title page: logos, wordmark, title, authors with their marks (`.mk--eq` equal contribution, `.mk--corr`
+corresponding author, one colour each in `styles/tokens.css`), then a mosaic of
 real-robot clips. The large tile plays alone. The three Blind Cup takes start and restart together (`data-step`).
 A click on a clip pauses it. Phones load the `_s` file of a clip where one exists (`data-src-s`).
 

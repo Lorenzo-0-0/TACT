@@ -34,10 +34,9 @@
   --accent-soft:    rgba(23, 128, 122, 0.08);
   --accent-line:    rgba(23, 128, 122, 0.42);
 
-  /* --- author marks: equal contribution, corresponding author, project lead --- */
+  /* --- author marks: equal contribution, corresponding author --- */
   --mk-eq:          #17807A;
   --mk-corr:        #2B5DAA;
-  --mk-lead:        #BF4A27;
 
   /* --- force scale of the paper's figures: light grip to firm grip --- */
   --f-0:            #D5ECBB;

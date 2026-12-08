@@ -124,7 +124,7 @@ html.lenis, html.lenis body { height: auto; }
 .au__n { font-size: 0.6em; line-height: 0; color: var(--text-muted); margin-left: 1.5px; }
 /* the author marks, one colour each */
 .mk { font-family: var(--marks); font-style: normal; font-weight: 700; line-height: 0; }
-.mk--eq { color: var(--mk-eq); } .mk--corr { color: var(--mk-corr); } .mk--lead { color: var(--mk-lead); }
+.mk--eq { color: var(--mk-eq); } .mk--corr { color: var(--mk-corr); }
 .au .mk { position: relative; top: -0.3em; margin-left: 2.5px; font-size: 0.9em; }
 .au .mk--eq { top: -0.4em; }
 .hero__affil { margin-top: clamp(0.375rem, 1vh, 0.625rem); font-size: clamp(1.0312rem, 1.3vw, 1.1562rem); line-height: 1.5; color: var(--text-soft); }
