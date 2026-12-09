@@ -6,7 +6,8 @@
 (() => {
   'use strict';
 
-  /* Set this to the arXiv abstract page once the paper is public; every "Paper" button then goes live. */
+  /* The "Paper" buttons open assets/paper/TACT.pdf, the version submitted to arXiv (their href in index.html).
+     Set this to the arXiv abstract page once the paper has its identifier; every "Paper" button then goes there. */
   const PAPER_URL = '';
 
   const root = document.documentElement;

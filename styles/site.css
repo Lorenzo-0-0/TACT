@@ -102,18 +102,18 @@ html.lenis, html.lenis body { height: auto; }
 /* ============================================================ Title page: logos, wordmark, title, authors, then the videos */
 .hero { padding-top: calc(var(--nav-height) + clamp(1.375rem, 3.8vh, 2.5rem)); }
 .hero__head { text-align: center; }
-.hero__logos { display: inline-flex; align-items: center; gap: 1.125rem; margin-bottom: clamp(1rem, 2.4vh, 1.625rem); }
+.hero__logos { display: inline-flex; align-items: center; gap: 1.375rem; margin-bottom: clamp(1.125rem, 2.6vh, 1.75rem); }
 .hero__logos a { display: block; }
-.hero__logo { width: auto; height: 2rem; }
-.hero__logo--sharpa { height: 1.125rem; }
-.hero__logos i { width: 1px; height: 1.5rem; background: var(--border-strong); }
+.hero__logo { width: auto; height: 2.5rem; }
+.hero__logo--sharpa { height: 1.4062rem; }
+.hero__logos i { width: 1px; height: 1.875rem; background: var(--border-strong); }
 .hero__word {
-  display: block; font-family: var(--display); font-size: clamp(3.75rem, min(8vw, 12.4vh), 7.25rem); line-height: 0.98;
+  display: block; font-family: var(--display); font-size: clamp(3.25rem, min(6.8vw, 10.5vh), 6.125rem); line-height: 0.98;
   letter-spacing: 0.08em; margin-right: -0.08em; color: var(--ink);
 }
 .hero__title {
   display: block; max-width: 36em; margin: clamp(0.625rem, 1.5vh, 1rem) auto 0;
-  font-size: clamp(1.3125rem, 2.5vw, 2.1875rem); line-height: 1.22; color: var(--text-soft); text-wrap: balance;
+  font-size: clamp(1.375rem, 2.7vw, 2.375rem); line-height: 1.22; letter-spacing: -0.004em; color: var(--text-soft); text-wrap: balance;
 }
 .hero__title b { color: var(--ink); }
 

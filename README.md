@@ -16,6 +16,7 @@ scripts/data.js       records behind the simulation figures, written by tools/ma
 assets/video          real-robot clips (H.264, no audio)
 assets/poster         first frames of the clips
 assets/fig            figures of the paper
+assets/paper          the paper as submitted to arXiv (TACT.pdf)
 assets/img            icons, logos, social card, frames of the force-coordinate slider and of the example hold
 assets/fonts          Marcellus and Instrument Sans (SIL Open Font License), ET Book (MIT, licence file beside it)
 tools/serve.py        local preview server
@@ -49,8 +50,9 @@ Hairlines and the breakpoints stay in px.
 
 ## Paper link
 
-`scripts/main.js` starts with `const PAPER_URL = ''`. Set it to the arXiv abstract page and every "Paper" button
-becomes a live link. The BibTeX entry in `index.html` then takes the arXiv identifier.
+The "Paper" buttons open `assets/paper/TACT.pdf`, the paper as submitted to arXiv on 2026-12-09 (13 pages).
+`scripts/main.js` starts with `const PAPER_URL = ''`. Set it to the arXiv abstract page once the identifier exists,
+and every "Paper" button goes there instead. The BibTeX entry in `index.html` then takes the arXiv identifier.
 
 ## Videos
 
