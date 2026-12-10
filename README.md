@@ -50,9 +50,9 @@ Hairlines and the breakpoints stay in px.
 
 ## Paper link
 
-The "Paper" buttons open `assets/paper/TACT.pdf`, the paper as submitted to arXiv on 2026-12-09 (13 pages).
-`scripts/main.js` starts with `const PAPER_URL = ''`. Set it to the arXiv abstract page once the identifier exists,
-and every "Paper" button goes there instead. The BibTeX entry in `index.html` then takes the arXiv identifier.
+The paper is arXiv:2612.14276. The "Paper" buttons in `index.html` open its abstract page,
+https://arxiv.org/abs/2612.14276, and the BibTeX entry carries the identifier. `assets/paper/TACT.pdf` is the
+paper as submitted to arXiv on 2026-12-09 (13 pages) and stays for links that already point to it.
 
 ## Videos
 

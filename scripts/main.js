@@ -1,14 +1,10 @@
 /* TACT project page — behaviour
-   links · smooth scroll · nav, section spy · reveal · videos in view · three takes in step ·
+   smooth scroll · nav, section spy · reveal · videos in view · three takes in step ·
    equations · force-coordinate figure · bar charts · Load Cycle sweep · change in grip force · example hold ·
    figure lightbox · BibTeX copy
    The simulation figures read their numbers from scripts/data.js (window.TACT_DATA). */
 (() => {
   'use strict';
-
-  /* The "Paper" buttons open assets/paper/TACT.pdf, the version submitted to arXiv (their href in index.html).
-     Set this to the arXiv abstract page once the paper has its identifier; every "Paper" button then goes there. */
-  const PAPER_URL = '';
 
   const root = document.documentElement;
   const isStatic = root.classList.contains('is-static');
@@ -24,15 +20,6 @@
     if (parent) parent.appendChild(el);
     return el;
   };
-
-  /* ---------------------------------------------------------------- paper link */
-  if (PAPER_URL) {
-    $$('[data-link="paper"]').forEach(a => {
-      a.href = PAPER_URL; a.target = '_blank'; a.rel = 'noopener';
-      a.classList.remove('is-soon'); a.removeAttribute('aria-disabled'); a.removeAttribute('title');
-      const s = $('small', a); if (s) s.remove();
-    });
-  }
 
   /* the title page arrives once the first frame has been laid out */
   if (still) root.classList.add('is-ready');
