@@ -50,8 +50,8 @@ Hairlines and the breakpoints stay in px.
 
 ## Paper link
 
-The paper is arXiv:2612.14276. The "Paper" buttons in `index.html` open its abstract page,
-https://arxiv.org/abs/2612.14276, and the BibTeX entry carries the identifier. `assets/paper/TACT.pdf` is the
+The paper is arXiv:2612.14276. The "Paper" buttons in `index.html` open its PDF on arXiv,
+https://arxiv.org/pdf/2612.14276 (abstract page: https://arxiv.org/abs/2612.14276), and the BibTeX entry carries the identifier. `assets/paper/TACT.pdf` is the
 paper as submitted to arXiv on 2026-12-09 (13 pages) and stays for links that already point to it.
 
 ## Videos
